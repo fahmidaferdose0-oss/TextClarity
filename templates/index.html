@@ -1,0 +1,168 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TextClarity | NLP + DSA Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#">
+        <span class="mark">T</span> TextClarity
+    </a>
+    <span class="top-label">NLP + DSA PROJECT</span>
+</header>
+
+<main class="shell">
+
+    <section class="hero">
+        <div class="eyebrow">YOUR TEXT ANALYSIS WORKSPACE</div>
+
+        <h1>
+            Make every sentence<br>
+            <span>clearer and easier to read.</span>
+        </h1>
+
+        <p>
+            Explore writing patterns with NLP and DSA.
+            Review repeated terms, sentence structure, readability,
+            and text similarity.
+        </p>
+    </section>
+
+    <section class="workspace">
+
+        <div class="heading">
+            <div>
+                <h2>Text workspace</h2>
+                <p>Paste or type the text you want to analyze.</p>
+            </div>
+            <span class="status">● Ready</span>
+        </div>
+
+        <textarea
+            id="inputText"
+            placeholder="Paste your text here..."
+        ></textarea>
+
+        <div class="toolbar">
+            <span id="charCount">0 characters</span>
+
+            <div class="actions">
+                <button class="btn light" id="clearBtn">
+                    Clear
+                </button>
+
+                <button class="btn outline" id="analyzeBtn">
+                    Analyze text
+                </button>
+
+                <button class="btn primary" id="improveBtn">
+                    Improve clarity →
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="results" class="results hidden">
+
+        <div class="heading">
+            <div>
+                <h2>Analysis overview</h2>
+                <p>Basic NLP and DSA-based text statistics.</p>
+            </div>
+        </div>
+
+        <div class="stats">
+
+            <article class="stat">
+                <span>Words</span>
+                <strong id="words">—</strong>
+            </article>
+
+            <article class="stat">
+                <span>Sentences</span>
+                <strong id="sentences">—</strong>
+            </article>
+
+            <article class="stat">
+                <span>Unique words</span>
+                <strong id="unique">—</strong>
+            </article>
+
+        </div>
+
+        <div class="grid">
+
+            <article class="panel">
+                <h3>Repeated words</h3>
+                <div id="repeated" class="muted">
+                    No analysis yet.
+                </div>
+            </article>
+
+            <article class="panel">
+                <h3>Sentences to review</h3>
+                <div id="longSentences" class="muted">
+                    No analysis yet.
+                </div>
+            </article>
+
+            <article class="panel">
+                <h3>Part-of-speech tags</h3>
+                <div id="posTags" class="pos muted">
+                    No analysis yet.
+                </div>
+            </article>
+
+            <article class="panel">
+                <h3>Readability indicators</h3>
+                <div id="readability" class="muted">
+                    No analysis yet.
+                </div>
+                <p id="nlpStatus" class="note"></p>
+            </article>
+
+        </div>
+
+        <article id="outputPanel" class="panel output hidden">
+
+            <div class="heading">
+                <div>
+                    <h3>Clarity-improved text</h3>
+                    <p>Review before using or submitting.</p>
+                </div>
+
+                <button class="btn light" id="copyBtn" type="button">
+                    Copy text
+                </button>
+            </div>
+
+            <div id="outputText" class="outputText"></div>
+
+            <div id="metrics" class="metrics"></div>
+
+            <p id="changeNote" class="note"></p>
+
+        </article>
+
+        <p id="error" class="error"></p>
+
+    </section>
+
+    <footer>
+        Academic NLP + DSA prototype · Similarity values are estimates,
+        not proof of semantic equivalence.
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
